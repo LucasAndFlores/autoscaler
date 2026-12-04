@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trigger-scale-up
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trigger-scale-up
+  template:
+    metadata:
+      labels:
+        app: trigger-scale-up
+    spec:
+      nodeSelector:
+        autoscaler.example.com/role: hollow
+      containers:
+      - name: pause
+        image: registry.k8s.io/pause:3.10
+        resources:
+          requests:
+            cpu: 1500m
